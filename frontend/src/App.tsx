@@ -61,12 +61,12 @@ function App() {
                         </Route>
                     </Route>
 
-                    <Route element={<RoleProtectedRoute allowedRoles={["staff"]} />}>
-                        <Route element={<DashboardLayout />}>
-                            <Route path="/personnel/assigned-tickets" element={<Page title="Assigned to me" />} />
-                        </Route>
-                    </Route>
-
+<Route element={<RoleProtectedRoute allowedRoles={["staff"]} />}>
+    <Route element={<DashboardLayout />}>
+        <Route path="/staff/assigned-tickets" element={<Page title="Assigned to me" />} />
+        <Route path="/staff/resolved" element={<Page title="Resolved" />} />
+    </Route>
+</Route>
                     <Route element={<RoleProtectedRoute allowedRoles={["admin"]} />}>
                         <Route element={<DashboardLayout />}>
                             <Route path="/admin/tickets" element={<Page title="Assign tickets" />} />

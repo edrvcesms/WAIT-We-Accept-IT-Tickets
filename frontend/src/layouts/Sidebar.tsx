@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
-  CircleCheck, ClipboardList, LogOut, Menu, PlusCircle, Ticket, Users, X,
+  CircleCheck, ClipboardList, LogOut, Menu, PlusCircle, Users, X,
   type LucideIcon,
 } from "lucide-react";
 import { useAuthStore } from "../store/authStore";
@@ -91,7 +91,7 @@ export default function Sidebar() {
             </NavLink>
           ))}
         </nav>
-        <button type="button" onClick={clearAuth} className={`${rowClass} mt-auto text-emerald-100 hover:bg-emerald-900`}>
+        <button type="button" onClick={clearAuth} className={`${rowClass} mt-auto cursor-pointer text-emerald-100 hover:bg-emerald-900`}>
           <LogOut className="size-5" aria-hidden="true" />
           Log out
         </button>

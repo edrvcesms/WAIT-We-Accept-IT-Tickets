@@ -1,39 +1,45 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
-  CircleCheck, ClipboardList, LogOut, Menu, PlusCircle, Ticket, Trees, Users, X,
+  CircleCheck, ClipboardList, LogOut, Menu, PlusCircle, Ticket, Users, X,
   type LucideIcon,
 } from "lucide-react";
 import { useAuthStore } from "../store/authStore";
 import type { UserRole } from "../types/userRole";
-import dost from "../assets/dost.png"
-
-
+import dost from "../assets/dost.png";
 export interface SidebarItem {
   label: string;
   to: string;
   icon: LucideIcon;
 }
 
+
+// These reuse your existing dispatcher pages and URLs
+const MANAGEMENT_ITEMS: SidebarItem[] = [
+  { label: "Assign tickets", to: "/dispatcher/tickets", icon: ClipboardList },
+  { label: "Staff", to: "/dispatcher/staff", icon: Users },
+];
+
 const SIDEBAR_ITEMS: Record<UserRole, SidebarItem[]> = {
   user: [
-    { label: "My tickets", to: "/my-tickets", icon: Ticket },
-    { label: "New ticket", to: "/my-tickets/new", icon: PlusCircle },
-  ],
-  dispatcher: [
-    { label: "Assign tickets", to: "/dispatcher/tickets", icon: ClipboardList },
-    { label: "Staff", to: "/dispatcher/staff", icon: Users },
+    { label: "My tickets", to: "/my-tickets", icon: ClipboardList },
+    { label: "New ticket", to: "/new-tickets", icon: PlusCircle },
   ],
   staff: [
     { label: "Assigned to me", to: "/staff/assigned-tickets", icon: ClipboardList },
     { label: "Resolved", to: "/staff/resolved", icon: CircleCheck },
   ],
+  admin: MANAGEMENT_ITEMS,
+  manager: MANAGEMENT_ITEMS,
+  superadmin: MANAGEMENT_ITEMS,
 };
 
 const ROLE_LABELS: Record<UserRole, string> = {
   user: "Requester",
-  dispatcher: "Dispatcher",
   staff: "Staff",
+  admin: "Admin",
+  manager: "Manager",
+  superadmin: "Super Admin",
 };
 
 const rowClass =
@@ -50,11 +56,8 @@ export default function Sidebar() {
     <aside className="flex shrink-0 flex-col bg-emerald-950 text-emerald-50 md:sticky md:top-0 md:h-screen md:w-64">
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center gap-3">
-      <img
-  src={dost}
-  alt="FPRDI logo"
-  className="size-12 shrink-0  object-contain p-1"
-/>
+          <img src={dost} alt="FPRDI logo"
+            className="size-12 shrink-0 object-contain p-1" />
           <div>
             <p className=" text-lg font-semibold">DOST FPRDI</p>
             <p className="text-sm text-emerald-200">{ROLE_LABELS[userRole]}</p>
@@ -88,7 +91,7 @@ export default function Sidebar() {
             </NavLink>
           ))}
         </nav>
-        <button type="button" onClick={clearAuth} className={`${rowClass}  mt-auto text-emerald-100 cursor-pointer hover:bg-emerald-900`}>
+        <button type="button" onClick={clearAuth} className={`${rowClass} mt-auto text-emerald-100 hover:bg-emerald-900`}>
           <LogOut className="size-5" aria-hidden="true" />
           Log out
         </button>

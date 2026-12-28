@@ -7,11 +7,12 @@ import type { UserRole } from "../types/userRole";
 const LOGIN_PATH = "/login";
 
 const ROLE_HOME: Record<UserRole, string> = {
-  user: "/my-dashboard",
-  dispatcher: "/dispatcher/tickets",
+  user: "/my-tickets",
   staff: "/staff/assigned-tickets",
+  admin: "/admin/tickets",
+  manager: "/manager/dashboard",
+  superadmin: "/superadmin/dashboard",
 };
-
 interface RouteProps {
   children?: React.ReactNode;
 }

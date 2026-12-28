@@ -38,7 +38,7 @@ export default function Login() {
           </div>
         </header>
         <div className="max-w-md">
-          <p className="text-2xl font-semibold lg:text-4xl">Service Ticketing System</p>
+          <p className="text-2xl font-semibold lg:text-4xl text-nowrap">IT Services Job Order Request</p>
           <p className="mt-3 text-emerald-100">Submit service requests and monitor their status.</p>
         </div>
         <p className="hidden text-sm text-emerald-200 lg:block">For authorized use only.</p>

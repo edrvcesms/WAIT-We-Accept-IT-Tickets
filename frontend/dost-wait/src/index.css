@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --color-blue-50: #f0f5f8;
+  --color-blue-100: #dae7ef;
+  --color-blue-200: #b9d1e0;
+  --color-blue-300: #94b5ca;
+  --color-blue-400: #6897b5;
+  --color-blue-500: #3f7798;
+  --color-blue-600: #1b5b7d;
+  --color-blue-700: #083d66;
+  --color-blue-800: #072f4d;
+  --color-blue-900: #06253d;
+  --color-blue-950: #031725;
+  --text-xs: 0.825rem;
+  --text-sm: 0.9625rem;
+  --text-base: 1.1rem;
+  --text-lg: 1.2375rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.65rem;
+  --text-3xl: 2.0625rem;
+  --text-4xl: 2.475rem;
+  --text-5xl: 3.3rem;
+  --text-6xl: 4.125rem;
+  --text-7xl: 4.95rem;
+  --text-8xl: 6.6rem;
+  --text-9xl: 8.8rem;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: #334155;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button:not(:disabled) { cursor: pointer; transition: filter 120ms ease; }
+button:not(:disabled):hover { filter: brightness(0.96); }
+button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
+h1, h2, h3, p { text-wrap: pretty; }

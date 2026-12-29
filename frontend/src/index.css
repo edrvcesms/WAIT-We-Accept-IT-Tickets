@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  label:has(input[type="checkbox"], input[type="radio"]),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+
+/* Add to the end of src/index.css */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .sidebar-menu { animation: menu-in 0.2s ease-out; }
+}

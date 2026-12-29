@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
@@ -18,8 +19,13 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::defaults()],
         ]);
 
-        // role comes from the database default ('user'), never from the request
-        $user = User::create($data);
+        // The role is set here, never taken from the request
+        $user = DB::transaction(function () use ($data) {
+            $user = User::create($data);
+            $user->assignRole('user');
+
+            return $user;
+        });
 
         Auth::login($user);
         $request->session()->regenerate();

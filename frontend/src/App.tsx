@@ -4,12 +4,14 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom
 import { AuthRoutes, RoleProtectedRoute } from "./routes/ProtectedRoutes";
 import { useAuthStore } from "./store/authStore";
 import Sidebar from "./layouts/Sidebar";
-
+import Toaster from "./components/Toast";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import MyTickets from "./pages/user/MyTickests";
 import NewTicket from "./pages/user/NewTickets";
-
+import ManageAccounts from "./pages/superadmin/ManageUsers";
+import RoleAccess from "./pages/superadmin/RoleAccess";
+import SystemConfiguration from "./pages/superadmin/SystemConfig";
 const queryClient = new QueryClient();
 
 function DashboardLayout() {
@@ -47,6 +49,7 @@ function App() {
 
     return (
         <QueryClientProvider client={queryClient}>
+            <Toaster/>
             <BrowserRouter>
                 <Routes>
                     <Route element={<AuthRoutes />}>
@@ -81,7 +84,10 @@ function App() {
 
                     <Route element={<RoleProtectedRoute allowedRoles={["superadmin"]} />}>
                         <Route element={<DashboardLayout />}>
-                            <Route path="/superadmin/dashboard" element={<Page title="Super admin dashboard" />} />
+                             <Route path="/superadmin/dashboard" element={<Page title="Super admin dashboard" />} />
+        <Route path="/superadmin/accounts" element={<ManageAccounts />} />
+        <Route path="/superadmin/configuration" element={<SystemConfiguration />} />
+        <Route path="/superadmin/access" element={<RoleAccess />} />
                         </Route>
                     </Route>
 
